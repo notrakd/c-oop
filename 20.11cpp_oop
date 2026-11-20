@@ -1,0 +1,128 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class CPU
+{
+	string name;
+	double ghz;
+public:
+	CPU(const char* n, double g)
+	{
+		name = n;
+		ghz = g;
+	}
+	void Print()
+	{
+		cout << "CPU: " << name << " " << ghz << " GHz" << endl;
+	}
+};
+
+class SSD
+{
+	int size;
+public:
+	SSD(int s)
+	{
+		size = s;
+	}
+	void Print()
+	{
+		cout << "SSD: " << size << " GB" << endl;
+	}
+};
+
+class RAM
+{
+	int size;
+public:
+	RAM(int s)
+	{
+		size = s;
+	}
+	void Print()
+	{
+		cout << "RAM: " << size << " GB" << endl;
+	}
+};
+
+class Mouse
+{
+	string name;
+public:
+	Mouse(const char* n)
+	{
+		name = n;
+	}
+	void Print()
+	{
+		cout << "Mouse: " << name << endl;
+	}
+};
+
+class Web
+{
+	string name;
+public:
+	Web(const char* n)
+	{
+		name = n;
+	}
+	void Print()
+	{
+		cout << "Web: " << name << endl;
+	}
+};
+
+class Laptop
+{
+	string model;
+	double price;
+
+	CPU cpu;     
+	SSD ssd;
+	RAM ram;
+
+	Mouse* mouse;
+	Web* web;
+public:
+	Laptop(const char* m, double p, const char* cpuName, double ghz, int ssdSize, int ramSize, Mouse* ms, Web* w) : cpu(cpuName, ghz), ssd(ssdSize), ram(ramSize), mouse(ms), web(w)
+	{
+		model = m;
+		price = p;
+	}
+	void Print()
+	{
+		cout << "Model: " << model << endl;
+		cout << "Price: " << price << endl;
+		cpu.Print();
+		ssd.Print();
+		ram.Print();
+		mouse->Print();
+		web->Print();
+	}
+	~Laptop()
+	{
+		cout << "Destruct Laptop\n";
+	}
+};
+
+int main()
+{
+	Mouse m("Logit");
+	Web w("Razer ");
+
+	Laptop* ptr = new Laptop("Asus", 45000, "Intel i5", 3.2, 512, 16, &m, &w);
+	ptr->Print();
+	delete ptr;
+
+	cout << " mouse and web " << endl;
+	m.Print();
+	w.Print();
+
+	cout << "laptop2" << endl;
+	Laptop lap2("Lenovo", 38000, "AMD Ryzen 5", 3.0, 256, 8, &m, &w);
+	lap2.Print();
+
+	system("pause");
+}
