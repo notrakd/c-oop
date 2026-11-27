@@ -1,0 +1,170 @@
+#include <iostream>
+using namespace std;
+#include "main.h"
+
+
+int main()
+{
+    Continent* africa = new Africa();
+    AnimalWorld world1(africa);
+    world1.MealsHerbivores();
+    world1.NutritionCarnivores();
+    cout << endl;
+    Continent* america = new NorthAmerica();
+    AnimalWorld world2(america);
+    world2.MealsHerbivores();
+    world2.NutritionCarnivores();
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+class Herbivore
+{
+    protected:
+    string name;
+    int weight;
+    bool life;
+    public:
+    Herbivore(){}
+    Herbivore(string n, int w) : name(n), weight(w), life(true){}
+    virtual void EatGrass() = 0;
+    int GetWeight() { return weight; }
+    bool GetLife() { return life; }
+    void SetLife(bool l) { life = l; }
+    string GetName() { return name; }
+};
+
+class Wildebeest : public Herbivore
+{
+    public:
+    Wildebeest(){}
+    Wildebeest(int w) : Herbivore("Wildebeest", w){}
+    virtual void EatGrass()
+    {
+        weight += 10;
+        cout << name << " eat grass, weight " << weight << endl;
+    }
+};
+
+class Bison : public Herbivore
+{
+    public:
+    Bison(){}
+    Bison(int w) : Herbivore("Bison", w){}
+    virtual void EatGrass()
+    {
+        weight += 10;
+        cout << name << "eat grass, weight" << weight << endl;
+    }
+};
+
+
+class Carnivore
+{
+    protected:
+    string name;
+    int power;
+    public:
+    Carnivore() {}
+    Carnivore(string n, int p) : name(n), power(p){}
+    virtual void Eat(Herbivore* h) = 0; 
+};
+
+class Lion : public Carnivore
+{
+    public:
+    Lion(){}
+    Lion(int p) : Carnivore("Lion", p){}
+    virtual void Eat(Herbivore* h)
+    {
+        if(power > h ->GetWeight())
+        {
+            power += 10;
+            h -> SetLife(false);
+            cout << name << "eat" << h ->GetName() << " power " << power << endl;
+        }
+        else {
+        power -= 10;
+        cout << name << "cant eat " << h->GetName() << " power " << power << endl;
+        }
+    }
+};
+
+class Wolf : public Carnivore
+{
+    public:
+    Wolf(){}
+    Wolf(int p) : Carnivore("wolf", p){}
+    virtual void Eat(Herbivore* h)
+    {
+        if(power > h->GetWeight())
+        {
+            power += 10;
+            h->SetLife(false);
+            cout << name << "eat" << h->GetName() << " Power " << power<< endl;
+        }
+        else
+        {
+            power -= 10;
+            cout << name << "cant eat" << h->GetName() << " power " << power << endl;
+        }
+    }
+};
+
+
+class Continent
+{
+    public:
+    virtual Herbivore* CreateHerbivore() = 0; 
+    virtual Carnivore* CreateCarnivore() = 0;
+};
+
+class Africa : public Continent
+{
+    public:
+    virtual Herbivore* CreateHerbivore()
+    {
+        return  new Wildebeest(100);
+    }
+    virtual Carnivore* CreateCarnivore()
+    {
+        return new Lion(120);
+    }
+};
+
+class NorthAmerica : public Continent
+{
+    public:
+    virtual Herbivore* CreateHerbivore()
+    {
+        return  new Bison(200);
+    }
+    virtual Carnivore* CreateCarnivore()
+    {
+        return new Wolf(150);
+    }
+};
+
+class AnimalWorld
+{
+    Herbivore* herbivore;
+    Carnivore* carnivore;
+    public:
+    AnimalWorld(Continent* c)
+    {
+        herbivore = c -> CreateHerbivore();
+        carnivore = c -> CreateCarnivore();
+    }
+    void MealsHerbivores()
+    {
+        herbivore -> EatGrass();
+    }
+    void NutritionCarnivores()
+    {
+        if (herbivore->GetLife())
+        carnivore->Eat(herbivore);
+    }
+};
